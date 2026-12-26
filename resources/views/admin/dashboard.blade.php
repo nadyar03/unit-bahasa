@@ -1,196 +1,228 @@
+@extends('layouts.admin')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - Unit Bahasa</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-[#F5F7FC] font-sans text-[#0B1C30]">
+@section('title', 'Dashboard Admin - Unit Bahasa')
+@section('page_title', 'Dashboard Pengelola Unit Bahasa')
+@section('page_subtitle', 'Ringkasan operasional dan akses cepat pengelolaan Unit Bahasa')
 
-<div class="min-h-screen flex">
+@php
+    $jadwalTotal = \App\Models\LanguageTest::count();
+    $jadwalAktif = \App\Models\LanguageTest::where('status', 'tersedia')->count();
+    $jadwalTerbaru = \App\Models\LanguageTest::latest()->take(5)->get();
+    $tarifTotal = \App\Models\TestFee::count();
+    $tarifAktif = \App\Models\TestFee::where('status', 'aktif')->count();
+@endphp
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-[#00183B] text-white min-h-screen hidden md:flex flex-col">
-        <div class="p-6 border-b border-white/10">
-            <h1 class="text-xl font-bold">UNIT BAHASA</h1>
-            <p class="text-xs text-blue-200 mt-1">Admin Management Panel</p>
-        </div>
-
-        <nav class="p-4 space-y-2 flex-1">
-            <a href="{{ route('admin.dashboard') }}"
-               class="block px-4 py-3 rounded-xl bg-blue-600 font-semibold">
-                Dashboard
-            </a>
-
-            <a href="{{ route('admin.language-tests.index') }}"
-               class="block px-4 py-3 rounded-xl hover:bg-white/10">
-                Jadwal Tes Bahasa
-            </a>
-
-            <a href="{{ route('admin.test-fees.index') }}"
-               class="block px-4 py-3 rounded-xl hover:bg-white/10">
-                Tarif Tes Bahasa
-            </a>
-
-            <a href="#" class="block px-4 py-3 rounded-xl hover:bg-white/10">
-                Berita
-            </a>
-
-            <a href="#" class="block px-4 py-3 rounded-xl hover:bg-white/10">
-                Pengumuman
-            </a>
-
-            <a href="#" class="block px-4 py-3 rounded-xl hover:bg-white/10">
-                Manajemen Pengguna
-            </a>
-        </nav>
-
-        <div class="p-4 border-t border-white/10">
-            <a href="/" target="_blank"
-               class="block text-center bg-white/10 hover:bg-white/20 rounded-xl py-3 text-sm">
-                Lihat Website
-            </a>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="flex-1 min-w-0">
-
-        <!-- Header -->
-        <header class="bg-white border-b border-gray-200 px-5 md:px-8 py-5 flex justify-between items-center">
-            <div>
-                <h2 class="text-xl font-bold">Dashboard</h2>
-                <p class="text-sm text-gray-500">Panel pengelolaan Unit Bahasa</p>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <div class="hidden sm:block text-right">
-                    <p class="text-sm font-semibold">{{ auth()->user()->name }}</p>
-                    <p class="text-xs text-gray-500">{{ auth()->user()->role }}</p>
-                </div>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit"
-                        class="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-100">
-                        Keluar
-                    </button>
-                </form>
-            </div>
-        </header>
-
-        <div class="p-5 md:p-8 space-y-8">
-
-            <!-- Welcome -->
-            <section class="rounded-2xl bg-gradient-to-r from-[#00183B] to-[#2563EB] p-7 md:p-10 text-white">
-                <p class="text-blue-200 text-sm mb-2">Selamat datang di panel admin</p>
-                <h1 class="text-2xl md:text-3xl font-bold">
-                    Halo, {{ auth()->user()->name }}!
-                </h1>
-                <p class="mt-3 text-blue-100 max-w-xl text-sm leading-relaxed">
-                    Kelola informasi, jadwal tes bahasa, tarif layanan, berita,
-                    dan pengumuman Unit Bahasa melalui halaman administrasi ini.
+@section('content')
+    <section class="rounded-xl border border-outline-variant bg-gradient-to-r from-primary to-secondary p-6 text-on-primary shadow-sm md:p-8">
+        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div class="max-w-2xl">
+                <p class="text-sm font-semibold tracking-wide text-secondary-container/90">Selamat datang di panel admin</p>
+                <h2 class="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl">Halo, {{ auth()->user()->name }}!</h2>
+                <p class="mt-3 text-sm leading-relaxed text-secondary-container/90 md:text-base">
+                    Kelola jadwal tes bahasa, tarif layanan, dan informasi Unit Bahasa melalui tampilan yang ringkas dan mudah dipantau.
                 </p>
-            </section>
-
-            <!-- Statistics -->
-            <section>
-                <div class="mb-5">
-                    <h3 class="text-lg font-bold">Ringkasan Pengelolaan</h3>
-                    <p class="text-sm text-gray-500">Informasi singkat aktivitas website.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-
-                    <a href="{{ route('admin.language-tests.index') }}"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <p class="text-sm text-gray-500">Jadwal Tes</p>
-                        <h3 class="text-3xl font-bold mt-3">Kelola</h3>
-                        <p class="text-xs text-blue-600 mt-2">Data jadwal tes bahasa →</p>
-                    </a>
-
-                    <a href="{{ route('admin.test-fees.index') }}"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <p class="text-sm text-gray-500">Tarif Tes</p>
-                        <h3 class="text-3xl font-bold mt-3">Kelola</h3>
-                        <p class="text-xs text-blue-600 mt-2">Informasi tarif layanan →</p>
-                    </a>
-
-                    <a href="#"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <p class="text-sm text-gray-500">Berita</p>
-                        <h3 class="text-3xl font-bold mt-3">Kelola</h3>
-                        <p class="text-xs text-blue-600 mt-2">Artikel website</p>
-                    </a>
-
-                    <a href="#"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <p class="text-sm text-gray-500">Pengumuman</p>
-                        <h3 class="text-3xl font-bold mt-3">Kelola</h3>
-                        <p class="text-xs text-blue-600 mt-2">Informasi pengumuman</p>
-                    </a>
-
-                </div>
-            </section>
-
-            <!-- Management Menu -->
-            <section>
-                <div class="mb-5">
-                    <h3 class="text-lg font-bold">Menu Pengelolaan</h3>
-                    <p class="text-sm text-gray-500">Pilih bagian yang ingin dikelola.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-
-                    <a href="{{ route('admin.language-tests.index') }}"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition block">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">J</div>
-                        <h4 class="font-bold mt-4">Jadwal Tes Bahasa</h4>
-                        <p class="text-sm text-gray-500 mt-2 leading-relaxed">
-                            Kelola jadwal dan informasi pelaksanaan tes bahasa.
-                        </p>
-                        <p class="text-sm text-blue-600 font-semibold mt-5">
-                            Buka Pengelolaan →
-                        </p>
-                    </a>
-
-                    <a href="{{ route('admin.test-fees.index') }}"
-                       class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition block">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">T</div>
-                        <h4 class="font-bold mt-4">Tarif Tes Bahasa</h4>
-                        <p class="text-sm text-gray-500 mt-2">Kelola biaya dan informasi tarif setiap jenis tes.</p>
-                        <p class="text-sm text-blue-600 font-semibold mt-5">Buka Pengelolaan →</p>
-                    </a>
-
-                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">B</div>
-                        <h4 class="font-bold mt-4">Berita</h4>
-                        <p class="text-sm text-gray-500 mt-2">Kelola artikel dan berita terbaru Unit Bahasa.</p>
-                        <p class="text-sm text-gray-400 font-semibold mt-5">Segera tersedia</p>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">P</div>
-                        <h4 class="font-bold mt-4">Pengumuman</h4>
-                        <p class="text-sm text-gray-500 mt-2">Kelola informasi dan pengumuman untuk pengunjung.</p>
-                        <p class="text-sm text-gray-400 font-semibold mt-5">Segera tersedia</p>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">M</div>
-                        <h4 class="font-bold mt-4">Manajemen Pengguna</h4>
-                        <p class="text-sm text-gray-500 mt-2">Kelola akun administrator dan editor.</p>
-                        <p class="text-sm text-gray-400 font-semibold mt-5">Segera tersedia</p>
-                    </div>
-
-                </div>
-            </section>
-
+            </div>
+            <a href="{{ route('admin.language-tests.create') }}" class="inline-flex items-center justify-center gap-2 self-start rounded-md bg-surface px-4 py-2.5 text-sm font-semibold text-primary shadow-sm transition hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Tambah Jadwal</span>
+            </a>
         </div>
-    </main>
-</div>
+    </section>
 
-</body>
-</html>
+    <section aria-label="Ringkasan statistik" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-on-surface-variant">Total Jadwal Tes</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-secondary-container text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+                </span>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+                <span class="font-display text-3xl font-bold tabular-nums text-primary">{{ $jadwalTotal }}</span>
+                <span class="rounded-full bg-success-container px-2.5 py-0.5 text-xs font-semibold text-on-success-container">{{ $jadwalAktif }} tersedia</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                <div class="h-full rounded-full bg-secondary" style="width: {{ $jadwalTotal > 0 ? min(100, ($jadwalAktif / max(1, $jadwalTotal)) * 100) : 0 }}%"></div>
+            </div>
+            <p class="text-xs text-on-surface-variant">Data berdasarkan jadwal yang tersimpan.</p>
+        </article>
+
+        <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-on-surface-variant">Total Tarif Tes</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-secondary-container text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+                </span>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+                <span class="font-display text-3xl font-bold tabular-nums text-primary">{{ $tarifTotal }}</span>
+                <span class="rounded-full bg-surface-container px-2.5 py-0.5 text-xs font-semibold text-on-surface">{{ $tarifAktif }} aktif</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                <div class="h-full rounded-full bg-accent" style="width: {{ $tarifTotal > 0 ? min(100, ($tarifAktif / max(1, $tarifTotal)) * 100) : 0 }}%"></div>
+            </div>
+            <p class="text-xs text-on-surface-variant">Data berdasarkan tarif layanan yang tersimpan.</p>
+        </article>
+
+        <a href="{{ route('admin.posts.index') }}" class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-on-surface-variant">Berita & Pengumuman</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-secondary-container text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+                </span>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+                <span class="font-display text-2xl font-bold text-primary">Kelola</span>
+                <span class="rounded-full bg-secondary-container px-2.5 py-0.5 text-xs font-semibold text-primary">Buka modul</span>
+            </div>
+            <p class="text-xs text-on-surface-variant">Kelola konten berita dan pengumuman publik.</p>
+        </a>
+
+        <a href="{{ route('admin.services.index') }}" class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-on-surface-variant">Layanan Tes</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-secondary-container text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                </span>
+            </div>
+            <div class="flex items-end justify-between gap-3">
+                <span class="font-display text-2xl font-bold text-primary">Kelola</span>
+                <span class="rounded-full bg-secondary-container px-2.5 py-0.5 text-xs font-semibold text-primary">Buka modul</span>
+            </div>
+            <p class="text-xs text-on-surface-variant">Kelola katalog layanan tes (terpisah dari jadwal).</p>
+        </a>
+    </section>
+
+    <section class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm xl:col-span-2">
+            <div class="flex flex-col gap-3 border-b border-outline-variant p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-primary">Jadwal Tes Terbaru</h3>
+                    <p class="mt-1 text-sm text-on-surface-variant">Data jadwal terbaru yang tersimpan di sistem.</p>
+                </div>
+                <a href="{{ route('admin.language-tests.index') }}" class="inline-flex items-center gap-2 self-start rounded-md border border-outline-variant bg-surface px-4 py-2 text-sm font-semibold text-primary transition hover:bg-surface-container-low">
+                    <span>Kelola Jadwal</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="hidden overflow-x-auto md:block">
+                <table class="w-full min-w-[680px] border-collapse text-left">
+                    <thead class="border-b border-outline-variant bg-surface-container-low">
+                        <tr>
+                            <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Nama Tes</th>
+                            <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Tanggal</th>
+                            <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Lokasi</th>
+                            <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant">
+                        @forelse ($jadwalTerbaru as $test)
+                            <tr class="transition-colors hover:bg-surface-container-low/60">
+                                <td class="px-5 py-4 text-sm font-semibold text-on-surface">{{ $test->test_name }}</td>
+                                <td class="px-5 py-4 text-sm text-on-surface-variant tabular-nums">
+                                    {{ $test->test_date ? $test->test_date->format('d M Y') : '-' }}
+                                </td>
+                                <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->location ?? '-' }}</td>
+                                <td class="px-5 py-4">
+                                    @if ($test->status === 'tersedia')
+                                        <span class="inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-xs font-semibold text-on-success-container">Tersedia</span>
+                                    @elseif ($test->status === 'penuh')
+                                        <span class="inline-flex items-center rounded-full bg-warning-container px-2.5 py-1 text-xs font-semibold text-on-warning-container">Penuh</span>
+                                    @else
+                                        <span class="inline-flex items-center rounded-full bg-error-container px-2.5 py-1 text-xs font-semibold text-on-error-container">Ditutup</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-5 py-10 text-center text-sm text-on-surface-variant">
+                                    Belum ada data jadwal tes. <a href="{{ route('admin.language-tests.create') }}" class="font-semibold text-primary underline">Tambah jadwal pertama</a>.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-col gap-3 p-4 md:hidden">
+                @forelse ($jadwalTerbaru as $test)
+                    <article class="rounded-lg border border-outline-variant bg-surface-container-low/40 p-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-semibold text-on-surface">{{ $test->test_name }}</h4>
+                                <p class="mt-1 text-xs text-on-surface-variant tabular-nums">{{ $test->test_date ? $test->test_date->format('d M Y') : '-' }}</p>
+                                <p class="mt-1 text-xs text-on-surface-variant">{{ $test->location ?? '-' }}</p>
+                            </div>
+                            @if ($test->status === 'tersedia')
+                                <span class="inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-[11px] font-semibold text-on-success-container">Tersedia</span>
+                            @elseif ($test->status === 'penuh')
+                                <span class="inline-flex items-center rounded-full bg-warning-container px-2.5 py-1 text-[11px] font-semibold text-on-warning-container">Penuh</span>
+                            @else
+                                <span class="inline-flex items-center rounded-full bg-error-container px-2.5 py-1 text-[11px] font-semibold text-on-error-container">Ditutup</span>
+                            @endif
+                        </div>
+                    </article>
+                @empty
+                    <div class="rounded-lg border border-dashed border-outline-variant p-6 text-center text-sm text-on-surface-variant">
+                        Belum ada data jadwal tes.
+                    </div>
+                @endforelse
+            </div>
+        </div>
+
+        <div class="rounded-lg border border-outline-variant bg-surface p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display text-lg font-bold text-primary">Ringkasan Data</h3>
+                    <p class="mt-1 text-sm text-on-surface-variant">Gambaran jumlah data yang tersedia.</p>
+                </div>
+                <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">monitoring</span>
+            </div>
+
+            <div class="mt-6 space-y-5">
+                <div>
+                    <div class="mb-2 flex items-center justify-between text-sm">
+                        <span class="font-medium text-on-surface">Jadwal Tes</span>
+                        <span class="font-semibold tabular-nums text-primary">{{ $jadwalTotal }}</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                        <div class="h-full rounded-full bg-primary" style="width: {{ min(100, max(8, $jadwalTotal * 10)) }}%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mb-2 flex items-center justify-between text-sm">
+                        <span class="font-medium text-on-surface">Jadwal Tersedia</span>
+                        <span class="font-semibold tabular-nums text-primary">{{ $jadwalAktif }}</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                        <div class="h-full rounded-full bg-secondary" style="width: {{ $jadwalTotal > 0 ? min(100, ($jadwalAktif / max(1, $jadwalTotal)) * 100) : 8 }}%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mb-2 flex items-center justify-between text-sm">
+                        <span class="font-medium text-on-surface">Tarif Tes</span>
+                        <span class="font-semibold tabular-nums text-primary">{{ $tarifTotal }}</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                        <div class="h-full rounded-full bg-accent" style="width: {{ min(100, max(8, $tarifTotal * 10)) }}%"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mb-2 flex items-center justify-between text-sm">
+                        <span class="font-medium text-on-surface">Tarif Aktif</span>
+                        <span class="font-semibold tabular-nums text-primary">{{ $tarifAktif }}</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full bg-surface-container-low">
+                        <div class="h-full rounded-full bg-success" style="width: {{ $tarifTotal > 0 ? min(100, ($tarifAktif / max(1, $tarifTotal)) * 100) : 8 }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="mt-6 rounded-md bg-surface-container-low px-3 py-2 text-xs leading-relaxed text-on-surface-variant">
+                Grafik menampilkan ringkasan berdasarkan data jadwal dan tarif yang saat ini tersimpan.
+            </p>
+        </div>
+    </section>
+
+@endsection

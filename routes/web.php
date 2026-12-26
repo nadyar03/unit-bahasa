@@ -5,27 +5,40 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\LanguageTestController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Admin\TestFeeController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\TestServiceController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\FacilityController;
 
 // Halaman utama
 Route::get('/', [PublicController::class, 'index'])->name('home');
+Route::get('/layanan/{service:slug}', [PublicController::class, 'showService'])->name('services.show');
 
 // Login dan logout
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.process');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// Dashboard admin
-Route::get('/admin/dashboard', function () {
-    return view('admin.dashboard');
-})->middleware('auth')->name('admin.dashboard');
+// Admin
+Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
 
-// Pengelolaan jadwal tes bahasa
-Route::resource('admin/language-tests', LanguageTestController::class)
-    ->middleware('auth')
-    ->names('admin.language-tests');
+    Route::middleware('role:admin,editor')->group(function () {
+        Route::resource('language-tests', LanguageTestController::class)->names('language-tests');
+        Route::resource('test-fees', TestFeeController::class)->except(['show'])->names('test-fees');
+        Route::resource('services', TestServiceController::class)->except(['show'])->names('services');
+        Route::resource('posts', PostController::class)->except(['show'])->names('posts');
+        Route::resource('galleries', GalleryController::class)->except(['show'])->names('galleries');
+        Route::resource('facilities', FacilityController::class)->except(['show'])->names('facilities');
+    });
 
-// Pengelolaan tarif tes bahasa
-Route::resource('admin/test-fees', TestFeeController::class)
-    ->middleware('auth')
-    ->except(['show'])
-    ->names('admin.test-fees');
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('users', UserController::class)->except(['show'])->names('users');
+        Route::get('/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SiteSettingController::class, 'update'])->name('settings.update');
+    });
+});

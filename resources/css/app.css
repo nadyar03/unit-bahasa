@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap');
 
 @import 'tailwindcss';
 
@@ -9,28 +9,73 @@
 
 @theme {
     /* Font */
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-body: 'Instrument Sans', sans-serif;
-    --font-display: 'Red Hat Text', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Playfair Display', serif;
+    --font-headline: 'Playfair Display', serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
 
-    /* Warna utama */
-    --color-primary: #00183B;
-    --color-primary-container: #0F2D59;
-    --color-secondary: #2563EB;
-    --color-accent: #0070F3;
+    /* Warna utama (cokelat hangat - acuan beranda desktop Stitch) */
+    --color-primary: #70533F;
+    --color-primary-container: #49392F;
+    --color-on-primary: #FFFFFF;
+    --color-on-primary-container: #F5EFE6;
+
+    --color-secondary: #8B6B50;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #E5D5C1;
+    --color-on-secondary-container: #49392F;
+
+    --color-accent: #B99A7B;
+    --color-on-accent: #291804;
 
     /* Warna latar dan teks */
-    --color-background: #F8F9FF;
-    --color-surface: #FFFFFF;
-    --color-on-surface: #0B1C30;
-    --color-on-surface-variant: #44474F;
+    --color-background: #F5EFE6;
+    --color-on-background: #49392F;
+    --color-surface: #FFFCF8;
+    --color-on-surface: #49392F;
+    --color-surface-container-low: #EFE6DA;
+    --color-surface-container: #E5D5C1;
+    --color-surface-container-high: #DAC5AC;
+    --color-on-surface-variant: #685C55;
 
     /* Warna garis */
-    --color-outline: #747780;
-    --color-outline-variant: #C4C6D0;
+    --color-outline: #81756D;
+    --color-outline-variant: #D3C3BB;
 
     /* Warna status */
     --color-success: #15803D;
-    --color-warning: #D97706;
-    --color-error: #DC2626;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #DCFCE7;
+    --color-on-success-container: #14532D;
+    --color-warning: #B45309;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FEF3C7;
+    --color-on-warning-container: #78350F;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFDAD6;
+    --color-on-error-container: #93000A;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background font-sans text-on-surface antialiased;
+    }
+
+    h1, h2, h3, h4, .font-headline, .font-display {
+        font-family: var(--font-display);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+/* Anchor offset for fixed floating navbar */
+[id="beranda"], [id="profil"], [id="layanan"], [id="jadwal"], [id="tarif"], [id="berita"], [id="galeri"], [id="faq"], [id="kontak"] {
+    scroll-margin-top: 7rem;
 }

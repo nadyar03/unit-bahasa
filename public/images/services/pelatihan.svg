@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5C3D2E"/><stop offset="100%" stop-color="#B99A7B"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <polygon points="400,70 470,210 620,220 500,320 540,470 400,380 260,470 300,320 180,220 330,210" fill="#F5EFE6" opacity="0.12"/>
+  <text x="400" y="255" font-family="Georgia,serif" font-size="68" fill="#FFFCF8" text-anchor="middle" font-weight="700">Pelatihan</text>
+  <text x="400" y="320" font-family="Georgia,serif" font-size="52" fill="#F5EFE6" text-anchor="middle">Bahasa</text>
+  <text x="400" y="390" font-family="Arial,sans-serif" font-size="22" fill="#E5D5C1" text-anchor="middle" letter-spacing="5">WORKSHOP &amp; COACHING</text>
+</svg>

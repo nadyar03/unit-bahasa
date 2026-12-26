@@ -1,127 +1,122 @@
+@extends('layouts.admin')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pengelolaan Tarif Tes</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+@section('title', 'Pengelolaan Tarif Tes - Admin')
+@section('page_title', 'Pengelolaan Tarif Tes')
+@section('page_subtitle', 'Kelola informasi biaya layanan tes bahasa')
 
-<body class="min-h-screen bg-gray-100 font-sans text-gray-800">
-
-    <div class="mx-auto max-w-7xl px-6 py-10">
-
-        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+@section('content')
+    <section class="rounded-lg border border-outline-variant bg-surface shadow-sm">
+        <div class="flex flex-col gap-4 border-b border-outline-variant p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
-                <h1 class="text-3xl font-bold text-primary">
-                    Pengelolaan Tarif Tes
-                </h1>
-                <p class="mt-2 text-sm text-gray-500">
-                    Kelola informasi biaya layanan tes bahasa.
-                </p>
+                <h2 class="font-display text-xl font-bold text-primary">Daftar Tarif Tes</h2>
+                <p class="mt-1 text-sm text-on-surface-variant">Lihat, tambah, ubah, atau hapus tarif layanan tes bahasa.</p>
             </div>
-
-            <div class="flex gap-3">
-                <a href="{{ route('admin.dashboard') }}"
-                   class="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold hover:bg-gray-50">
-                    Kembali
-                </a>
-
-                <a href="{{ route('admin.test-fees.create') }}"
-                   class="rounded-lg bg-secondary px-5 py-3 text-sm font-semibold text-white hover:bg-primary">
-                    + Tambah Tarif
-                </a>
-            </div>
+            <a href="{{ route('admin.test-fees.create') }}"
+               class="inline-flex items-center justify-center gap-2 self-start rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary shadow-sm transition hover:bg-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Tambah Tarif</span>
+            </a>
         </div>
 
-        @if (session('success'))
-            <div class="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-primary text-white">
-                        <tr>
-                            <th class="p-5">No.</th>
-                            <th class="p-5">Nama Tes</th>
-                            <th class="p-5">Keterangan</th>
-                            <th class="p-5">Tarif</th>
-                            <th class="p-5">Status</th>
-                            <th class="p-5">Aksi</th>
+        <div class="hidden overflow-x-auto md:block">
+            <table class="w-full min-w-[760px] border-collapse text-left">
+                <thead class="border-b border-outline-variant bg-surface-container-low">
+                    <tr>
+                        <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">No.</th>
+                        <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Nama Tes</th>
+                        <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Keterangan</th>
+                        <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Tarif</th>
+                        <th scope="col" class="px-5 py-3.5 text-sm font-semibold text-on-surface">Status</th>
+                        <th scope="col" class="px-5 py-3.5 text-right text-sm font-semibold text-on-surface">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                    @forelse ($testFees as $fee)
+                        <tr class="transition-colors hover:bg-surface-container-low/60">
+                            <td class="px-5 py-4 text-sm text-on-surface-variant tabular-nums">{{ $testFees->firstItem() + $loop->index }}</td>
+                            <td class="px-5 py-4 text-sm font-semibold text-on-surface">{{ $fee->test_name }}</td>
+                            <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $fee->description ?: '-' }}</td>
+                            <td class="px-5 py-4 text-sm font-semibold text-primary tabular-nums">Rp {{ number_format((float) $fee->fee, 0, ',', '.') }}</td>
+                            <td class="px-5 py-4">
+                                @if ($fee->status === 'aktif')
+                                    <span class="inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-xs font-semibold text-on-success-container">Aktif</span>
+                                @else
+                                    <span class="inline-flex items-center rounded-full bg-surface-container-high px-2.5 py-1 text-xs font-semibold text-on-surface-variant">Nonaktif</span>
+                                @endif
+                            </td>
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{{ route('admin.test-fees.edit', $fee) }}"
+                                       class="inline-flex items-center gap-1 rounded-md border border-outline-variant px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-surface-container-low">
+                                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                                        <span>Edit</span>
+                                    </a>
+                                    <form action="{{ route('admin.test-fees.destroy', $fee) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus tarif ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-error/20 bg-error-container/30 px-3 py-1.5 text-xs font-semibold text-error transition hover:bg-error-container">
+                                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                                            <span>Hapus</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
-                    </thead>
-
-                    <tbody class="divide-y divide-gray-100">
-                        @forelse ($testFees as $fee)
-                            <tr class="hover:bg-blue-50/50">
-                                <td class="p-5">{{ $testFees->firstItem() + $loop->index }}</td>
-
-                                <td class="p-5 font-semibold text-primary">
-                                    {{ $fee->test_name }}
-                                </td>
-
-                                <td class="p-5 text-gray-500">
-                                    {{ $fee->description ?? '-' }}
-                                </td>
-
-                                <td class="p-5 font-semibold">
-                                    Rp {{ number_format($fee->fee, 0, ',', '.') }}
-                                </td>
-
-                                <td class="p-5">
-                                    @if ($fee->status === 'aktif')
-                                        <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
-                                            Aktif
-                                        </span>
-                                    @else
-                                        <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
-                                            Nonaktif
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <td class="p-5">
-                                    <div class="flex items-center gap-3">
-                                        <a href="{{ route('admin.test-fees.edit', $fee) }}"
-                                           class="font-semibold text-blue-600 hover:underline">
-                                            Edit
-                                        </a>
-
-                                        <form action="{{ route('admin.test-fees.destroy', $fee) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus tarif ini?')">
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit"
-                                                    class="font-semibold text-red-600 hover:underline">
-                                                Hapus
-                                            </button>
-                                        </form>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-12 text-center">
+                                <div class="mx-auto max-w-md">
+                                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-container text-primary">
+                                        <span class="material-symbols-outlined" aria-hidden="true">payments</span>
                                     </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="p-10 text-center text-gray-500">
-                                    Belum ada data tarif tes.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="border-t border-gray-100 p-5">
-                {{ $testFees->links() }}
-            </div>
+                                    <p class="mt-4 text-sm font-semibold text-on-surface">Belum ada data tarif tes.</p>
+                                    <p class="mt-1 text-sm text-on-surface-variant">Tambahkan tarif agar informasi biaya tampil di website.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
-    </div>
+        <div class="flex flex-col gap-3 p-4 md:hidden">
+            @forelse ($testFees as $fee)
+                <article class="rounded-lg border border-outline-variant bg-surface-container-low/30 p-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-on-surface-variant">#{{ $testFees->firstItem() + $loop->index }}</p>
+                            <h3 class="mt-1 text-sm font-bold text-on-surface">{{ $fee->test_name }}</h3>
+                            <p class="mt-1 text-xs text-on-surface-variant">{{ $fee->description ?: '-' }}</p>
+                            <p class="mt-2 text-sm font-semibold text-primary tabular-nums">Rp {{ number_format((float) $fee->fee, 0, ',', '.') }}</p>
+                        </div>
+                        <div class="shrink-0">
+                            @if ($fee->status === 'aktif')
+                                <span class="inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-[11px] font-semibold text-on-success-container">Aktif</span>
+                            @else
+                                <span class="inline-flex items-center rounded-full bg-surface-container-high px-2.5 py-1 text-[11px] font-semibold text-on-surface-variant">Nonaktif</span>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 border-t border-outline-variant pt-3">
+                        <a href="{{ route('admin.test-fees.edit', $fee) }}" class="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-outline-variant bg-surface px-3 py-2 text-xs font-semibold text-primary">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span><span>Edit</span>
+                        </a>
+                        <form action="{{ route('admin.test-fees.destroy', $fee) }}" method="POST" class="flex-1" onsubmit="return confirm('Yakin ingin menghapus tarif ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="inline-flex w-full items-center justify-center gap-1 rounded-md border border-error/20 bg-error-container/30 px-3 py-2 text-xs font-semibold text-error">
+                                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span><span>Hapus</span>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            @empty
+                <div class="rounded-lg border border-dashed border-outline-variant p-8 text-center text-sm text-on-surface-variant">Belum ada data tarif tes.</div>
+            @endforelse
+        </div>
 
-</body>
-</html>
+        @if ($testFees->hasPages())
+            <div class="border-t border-outline-variant px-5 py-4">{{ $testFees->links() }}</div>
+        @endif
+    </section>
+@endsection

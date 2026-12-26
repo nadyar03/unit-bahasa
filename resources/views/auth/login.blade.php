@@ -1,79 +1,56 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - Unit Bahasa</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen bg-[#F8F9FF] flex items-center justify-center px-5">
+@extends('layouts.auth')
 
-    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-        <div class="mb-8 text-center">
-            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#00183B] text-2xl font-bold text-white">
-                UB
+@section('title', 'Login Admin - Unit Bahasa')
+
+@section('content')
+<div class="flex min-h-screen items-center justify-center bg-background px-4 py-10">
+    <div class="w-full max-w-md">
+        <a href="{{ route('home') }}" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:text-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Kembali ke Beranda</span>
+        </a>
+
+        <div class="rounded-xl border border-outline-variant bg-surface p-8 shadow-sm">
+            <div class="mb-8 text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-2xl font-bold text-on-primary shadow-sm">
+                    UB
+                </div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-secondary">Portal Administrasi</p>
+                <h1 class="mt-2 font-display text-2xl font-bold text-primary">Unit Bahasa</h1>
+                <p class="mt-2 text-sm text-on-surface-variant">Silakan masuk untuk mengelola konten dan layanan.</p>
             </div>
 
-            <h1 class="text-2xl font-bold text-[#00183B]">
-                Unit Bahasa
-            </h1>
+            @if ($errors->any())
+                <div class="mb-5 rounded-lg border border-error/20 bg-error-container px-4 py-3 text-sm text-on-error-container" role="alert">
+                    {{ $errors->first() }}
+                </div>
+            @endif
 
-            <p class="mt-2 text-sm text-gray-500">
-                Silakan masuk ke panel administrator
-            </p>
+            <form action="{{ url('/login') }}" method="POST" class="space-y-5">
+                @csrf
+
+                <div>
+                    <label for="email" class="mb-2 block text-sm font-semibold text-on-surface">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                           class="w-full rounded-md border border-outline-variant bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 @error('email') border-error @enderror"
+                           placeholder="Masukkan email">
+                </div>
+
+                <div>
+                    <label for="password" class="mb-2 block text-sm font-semibold text-on-surface">Password</label>
+                    <input id="password" type="password" name="password" required
+                           class="w-full rounded-md border border-outline-variant bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                           placeholder="Masukkan password">
+                </div>
+
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-on-primary shadow-sm transition hover:bg-primary-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                    <span>Masuk ke Dashboard</span>
+                </button>
+            </form>
         </div>
 
-        @if ($errors->any())
-            <div class="mb-5 rounded-lg bg-red-50 p-3 text-sm text-red-600">
-                {{ $errors->first() }}
-            </div>
-        @endif
-
-        <form action="{{ url('/login') }}" method="POST">
-            @csrf
-
-            <div class="mb-5">
-                <label class="mb-2 block text-sm font-semibold text-gray-700">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    required
-                    autofocus
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-600"
-                    placeholder="Masukkan email"
-                >
-            </div>
-
-            <div class="mb-6">
-                <label class="mb-2 block text-sm font-semibold text-gray-700">
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    name="password"
-                    required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-600"
-                    placeholder="Masukkan password"
-                >
-            </div>
-
-            <button
-                type="submit"
-                class="w-full rounded-lg bg-[#00183B] py-3 font-semibold text-white transition hover:bg-blue-800"
-            >
-                Masuk ke Dashboard
-            </button>
-        </form>
-
-        <a href="/" class="mt-6 block text-center text-sm text-gray-500 hover:text-blue-600">
-            ← Kembali ke Beranda
-        </a>
+        <p class="mt-6 text-center text-xs text-on-surface-variant">© {{ date('Y') }} Unit Bahasa. Akses terbatas untuk pengelola.</p>
     </div>
-
-</body>
-</html>
+</div>
+@endsection
