@@ -35,15 +35,11 @@
             <span class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-secondary-container/70">Pengelolaan</span>
             <a href="{{ route('admin.language-tests.index') }}" class="{{ $linkBase }} {{ request()->routeIs('admin.language-tests.*') ? $linkActive : $linkIdle }}">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
-                <span>Jadwal Tes Bahasa</span>
-            </a>
-            <a href="{{ route('admin.test-fees.index') }}" class="{{ $linkBase }} {{ request()->routeIs('admin.test-fees.*') ? $linkActive : $linkIdle }}">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
-                <span>Informasi Tarif</span>
+                <span>Jadwal &amp; Tarif Tes</span>
             </a>
             <a href="{{ route('admin.services.index') }}" class="{{ $linkBase }} {{ request()->routeIs('admin.services.*') ? $linkActive : $linkIdle }}">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
-                <span>Layanan Tes</span>
+                <span>Layanan Unit Bahasa</span>
             </a>
             <a href="{{ route('admin.posts.index') }}" class="{{ $linkBase }} {{ request()->routeIs('admin.posts.*') ? $linkActive : $linkIdle }}">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>

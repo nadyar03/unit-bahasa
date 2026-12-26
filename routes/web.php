@@ -15,6 +15,8 @@ use App\Http\Controllers\Admin\FacilityController;
 // Halaman utama
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/layanan/{service:slug}', [PublicController::class, 'showService'])->name('services.show');
+Route::get('/berita', [PublicController::class, 'newsIndex'])->name('news.index');
+Route::get('/berita/{post:slug}', [PublicController::class, 'newsShow'])->name('news.show');
 
 // Login dan logout
 Route::get('/login', [LoginController::class, 'showLogin'])->name('login');

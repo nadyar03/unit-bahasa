@@ -22,7 +22,7 @@
                     <div class="mt-6 rounded-xl border border-outline-variant bg-surface p-5">
                         <dl class="space-y-3 text-sm">
                             <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-3">
-                                <dt class="text-on-surface-variant">Biaya (contoh)</dt>
+                                <dt class="text-on-surface-variant">Biaya</dt>
                                 <dd class="font-semibold text-primary">{{ $service->formatted_price }}</dd>
                             </div>
                             <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-3">
@@ -34,7 +34,7 @@
                                 <dd class="text-right text-on-surface">{{ $service->requirements ?: '-' }}</dd>
                             </div>
                         </dl>
-                        <p class="mt-4 text-xs text-on-surface-variant">* Biaya ditampilkan sebagai contoh (demonstrasi) dan dapat berubah. Konfirmasi tarif resmi ke Unit Bahasa.</p>
+                        <p class="mt-4 text-xs text-on-surface-variant">* Untuk konfirmasi tarif dan ketersediaan terbaru, silakan hubungi Unit Bahasa.</p>
                     </div>
 
                     <div class="mt-6 flex flex-wrap gap-3">

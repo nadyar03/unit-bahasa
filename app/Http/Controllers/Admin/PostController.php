@@ -15,10 +15,21 @@ class PostController extends Controller
     {
         $tableReady = Schema::hasTable('posts');
         $type = $request->query('type');
+        $search = $request->query('q');
         $posts = $tableReady
-            ? Post::query()->when(in_array($type, ['berita', 'pengumuman'], true), fn($q) => $q->where('type', $type))->latest()->paginate(10)->withQueryString()
+            ? Post::query()
+                ->when(in_array($type, ['berita', 'pengumuman'], true), fn ($q) => $q->where('type', $type))
+                ->when($search, fn ($q) => $q->where(function ($qq) use ($search) {
+                    $qq->where('title', 'like', "%{$search}%")
+                        ->orWhere('excerpt', 'like', "%{$search}%");
+                }))
+                ->latest('published_at')
+                ->latest()
+                ->paginate(10)
+                ->withQueryString()
             : collect();
-        return view('admin.posts.index', compact('posts', 'tableReady', 'type'));
+
+        return view('admin.posts.index', compact('posts', 'tableReady', 'type', 'search'));
     }
 
     public function create()
@@ -31,6 +42,7 @@ class PostController extends Controller
         if (! Schema::hasTable('posts')) {
             return back()->with('error', 'Tabel berita/pengumuman belum tersedia. Jalankan migration setelah mendapat persetujuan.')->withInput();
         }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:berita,pengumuman'],
@@ -38,16 +50,23 @@ class PostController extends Controller
             'content' => ['nullable', 'string'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_published' => ['nullable', 'boolean'],
+            'published_at' => ['nullable', 'date'],
         ]);
+
         $validated['slug'] = $this->uniqueSlug($validated['title']);
         $validated['is_published'] = $request->boolean('is_published');
-        $validated['published_at'] = $validated['is_published'] ? now() : null;
+        $validated['published_at'] = $validated['is_published']
+            ? ($validated['published_at'] ?? now())
+            : null;
         $validated['author_id'] = $request->user()->id;
+
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('posts', 'supabase');
         }
         unset($validated['image']);
+
         Post::create($validated);
+
         return redirect()->route('admin.posts.index')->with('success', 'Konten berhasil ditambahkan.');
     }
 
@@ -61,6 +80,7 @@ class PostController extends Controller
         if (! Schema::hasTable('posts')) {
             return back()->with('error', 'Tabel berita/pengumuman belum tersedia. Jalankan migration setelah mendapat persetujuan.')->withInput();
         }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:berita,pengumuman'],
@@ -68,32 +88,52 @@ class PostController extends Controller
             'content' => ['nullable', 'string'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_published' => ['nullable', 'boolean'],
+            'published_at' => ['nullable', 'date'],
         ]);
+
         $validated['slug'] = $this->uniqueSlug($validated['title'], $post->id);
         $validated['is_published'] = $request->boolean('is_published');
-        $validated['published_at'] = $validated['is_published'] ? ($post->published_at ?? now()) : null;
+        $validated['published_at'] = $validated['is_published']
+            ? ($validated['published_at'] ?? $post->published_at ?? now())
+            : null;
+
         if ($request->hasFile('image')) {
             $old = $post->image_path;
             $validated['image_path'] = $request->file('image')->store('posts', 'supabase');
-            if ($old) Storage::disk('supabase')->delete($old);
+            if ($old) {
+                try { Storage::disk('supabase')->delete($old); } catch (\Throwable $e) {}
+            }
         }
         unset($validated['image']);
+
         $post->update($validated);
+
         return redirect()->route('admin.posts.index')->with('success', 'Konten berhasil diperbarui.');
     }
 
     public function destroy(Post $post)
     {
-        if (! Schema::hasTable('posts')) return back()->with('error', 'Tabel berita/pengumuman belum tersedia.');
-        if ($post->image_path) Storage::disk('supabase')->delete($post->image_path);
+        if (! Schema::hasTable('posts')) {
+            return back()->with('error', 'Tabel berita/pengumuman belum tersedia.');
+        }
+
+        if ($post->image_path) {
+            try { Storage::disk('supabase')->delete($post->image_path); } catch (\Throwable $e) {}
+        }
         $post->delete();
+
         return redirect()->route('admin.posts.index')->with('success', 'Konten berhasil dihapus.');
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId = null): string
     {
-        $base = Str::slug($name); $slug = $base; $i = 1;
-        while (Post::where('slug', $slug)->when($ignoreId, fn($q) => $q->where('id', '!=', $ignoreId))->exists()) { $slug = $base.'-'.$i++; }
+        $base = Str::slug($name);
+        $slug = $base !== '' ? $base : 'konten';
+        $i = 1;
+        while (Post::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $slug = $base.'-'.$i++;
+        }
+
         return $slug;
     }
 }

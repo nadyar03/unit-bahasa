@@ -52,7 +52,7 @@ class TestService extends Model
     public function getFormattedPriceAttribute(): string
     {
         if ($this->price === null) {
-            return 'Hubungi admin untuk informasi tarif';
+            return 'Hubungi Unit Bahasa';
         }
 
         if ((float) $this->price === 0.0) {

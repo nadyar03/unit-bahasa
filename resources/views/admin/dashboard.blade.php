@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
 @section('title', 'Dashboard Admin - Unit Bahasa')
 @section('page_title', 'Dashboard Pengelola Unit Bahasa')
@@ -8,8 +8,8 @@
     $jadwalTotal = \App\Models\LanguageTest::count();
     $jadwalAktif = \App\Models\LanguageTest::where('status', 'tersedia')->count();
     $jadwalTerbaru = \App\Models\LanguageTest::latest()->take(5)->get();
-    $tarifTotal = \App\Models\TestFee::count();
-    $tarifAktif = \App\Models\TestFee::where('status', 'aktif')->count();
+    $tarifTotal = \App\Models\LanguageTest::count();
+    $tarifAktif = \App\Models\LanguageTest::where('status', 'tersedia')->count();
 @endphp
 
 @section('content')

@@ -14,17 +14,8 @@
     $mapsUrl = $setting->maps_url ?? 'https://www.google.com/maps';
     $heroImage = $setting?->hero_image_url ?: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80';
 
-    $fallbackServices = collect([
-        (object)['name'=>'Tes Bahasa Inggris','slug'=>'tes-bahasa-inggris','short_description'=>'Ukur kemampuan bahasa Inggris untuk kebutuhan akademik dan umum.','description'=>'Layanan tes kemampuan bahasa Inggris untuk mengetahui level listening, structure, dan reading. Cocok untuk mahasiswa, calon wisudawan, dan masyarakat umum.','formatted_price'=>'Rp 150.000','duration'=>'± 120 menit','requirements'=>'Membawa identitas diri dan hadir 30 menit sebelum tes.','image_url'=>asset('images/services/inggris.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'TOEFL Prediction Test','slug'=>'toefl-prediction-test','short_description'=>'Simulasi TOEFL untuk memprediksi skor sebelum tes resmi.','description'=>'Simulasi tes TOEFL dengan format prediksi skor untuk persiapan ujian resmi, pendaftaran beasiswa, atau persyaratan akademik.','formatted_price'=>'Rp 100.000','duration'=>'± 120 menit','requirements'=>'Pendaftaran H-1, membawa alat tulis dan identitas.','image_url'=>asset('images/services/toefl.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'Kursus Bahasa Inggris','slug'=>'kursus-bahasa-inggris','short_description'=>'Kelas bahasa Inggris terstruktur untuk speaking, grammar, dan writing.','description'=>'Program kursus bahasa Inggris dengan materi bertahap untuk meningkatkan kemampuan komunikasi, tata bahasa, dan menulis.','formatted_price'=>'Rp 350.000','duration'=>'8 pertemuan / bulan','requirements'=>'Pendaftaran sesuai kuota kelas yang tersedia.','image_url'=>asset('images/services/kursus-inggris.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'Kursus Bahasa Asing','slug'=>'kursus-bahasa-asing','short_description'=>'Kelas bahasa asing sesuai program yang dibuka.','description'=>'Layanan kursus bahasa asing untuk pengenalan hingga penguatan dasar percakapan dan kosakata sesuai bahasa yang dibuka (mis. Arab, Jepang, Korea, Mandarin).','formatted_price'=>'Rp 400.000','duration'=>'8 pertemuan / bulan','requirements'=>'Pilihan bahasa mengikuti periode kelas yang dibuka.','image_url'=>asset('images/services/kursus-asing.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'Penerjemahan Dokumen','slug'=>'penerjemahan-dokumen','short_description'=>'Layanan penerjemahan dokumen akademik dan umum.','description'=>'Penerjemahan dokumen seperti abstrak, ijazah, transkrip, surat, atau dokumen umum dengan hasil yang rapi dan jelas.','formatted_price'=>'Rp 75.000','duration'=>'1–3 hari kerja','requirements'=>'Mengirim file dokumen yang jelas (PDF/Word).','image_url'=>asset('images/services/terjemahan.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'Pelatihan Bahasa','slug'=>'pelatihan-bahasa','short_description'=>'Pelatihan bahasa untuk kelompok, kelas, atau instansi.','description'=>'Pelatihan bahasa tematik seperti academic writing, public speaking, atau persiapan tes untuk kelompok/instansi.','formatted_price'=>'Rp 500.000','duration'=>'1 sesi (2–3 jam)','requirements'=>'Jadwal dan materi menyesuaikan kebutuhan peserta.','image_url'=>asset('images/services/pelatihan.svg'),'is_active'=>true,'is_demo'=>true],
-        (object)['name'=>'Konsultasi Bahasa','slug'=>'konsultasi-bahasa','short_description'=>'Konsultasi kebutuhan belajar, tes, atau terjemahan bahasa.','description'=>'Sesi konsultasi untuk membantu memilih program tes, kursus, atau layanan bahasa yang sesuai dengan kebutuhan Anda.','formatted_price'=>'Gratis','duration'=>'± 30 menit','requirements'=>'Reservasi jadwal konsultasi terlebih dahulu.','image_url'=>asset('images/services/konsultasi.svg'),'is_active'=>true,'is_demo'=>true],
-    ]);
-    $serviceList = ($services && $services->count()) ? $services : $fallbackServices;
-    $usingDemoServices = !($services && $services->count());
+    $serviceList = $services ?? collect();
+    $usingDemoServices = false;
 @endphp
 
 @section('content')
@@ -62,8 +53,8 @@
                         <p class="mt-1 text-sm text-on-surface-variant">Jadwal tes tersedia</p>
                     </div>
                     <div>
-                        <p class="font-display text-2xl font-bold text-primary">{{ $testFees->count() }}</p>
-                        <p class="mt-1 text-sm text-on-surface-variant">Tarif tes aktif</p>
+                        <p class="font-display text-2xl font-bold text-primary">{{ $serviceList->count() }}</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Layanan aktif</p>
                     </div>
                 </div>
             </div>
@@ -148,16 +139,10 @@
     {{-- LAYANAN --}}
     <section id="layanan" class="border-b border-outline-variant bg-surface-container-low/40 reveal">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div class="max-w-2xl">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Layanan Unit Bahasa</p>
-                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Pilih layanan yang Anda butuhkan</h2>
-                    <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Layanan bahasa untuk kebutuhan tes, kursus, penerjemahan, pelatihan, dan konsultasi.</p>
-                </div>
-                <span class="inline-flex w-fit items-center gap-2 rounded-full border border-warning/30 bg-warning-container px-3 py-1.5 text-xs font-semibold text-on-warning-container">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
-                    Tarif ditampilkan sebagai contoh
-                </span>
+            <div class="max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Layanan Unit Bahasa</p>
+                <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Pilih layanan yang Anda butuhkan</h2>
+                <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Layanan bahasa untuk kebutuhan tes, kursus, penerjemahan, pelatihan, dan konsultasi.</p>
             </div>
 
             <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -190,7 +175,7 @@
                             <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">{{ $service->short_description }}</p>
                             <dl class="mt-4 space-y-2 text-sm">
                                 <div class="flex items-start justify-between gap-3">
-                                    <dt class="text-on-surface-variant">Biaya (contoh)</dt>
+                                    <dt class="text-on-surface-variant">Biaya</dt>
                                     <dd class="font-semibold text-primary">{{ $service->formatted_price }}</dd>
                                 </div>
                                 <div class="flex items-start justify-between gap-3">
@@ -219,7 +204,6 @@
                     </article>
                 @endforeach
             </div>
-            <p class="mt-6 text-xs text-on-surface-variant">* Biaya yang ditampilkan merupakan contoh (data demonstrasi), bukan tarif resmi. Untuk tarif dan ketersediaan terbaru, silakan hubungi Unit Bahasa.</p>
         </div>
     </section>
 
@@ -242,7 +226,7 @@
                     <p id="modalServiceDuration" class="mt-1 text-sm text-on-surface-variant"></p>
                     <p id="modalServiceRequirements" class="mt-3 text-sm text-on-surface-variant"></p>
                     <div class="mt-4 rounded-lg bg-surface-container-low p-4 text-sm leading-relaxed text-on-surface-variant" id="modalServiceDescription"></div>
-                    <p class="mt-3 text-xs text-on-surface-variant">* Biaya bersifat contoh dan dapat berubah.</p>
+                    <p class="mt-3 text-xs text-on-surface-variant">* Untuk konfirmasi tarif dan ketersediaan terbaru, silakan hubungi Unit Bahasa.</p>
                     <a id="modalServiceContact" href="#kontak" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-container">Tanya Layanan Ini</a>
                 </div>
             </div>
@@ -278,17 +262,24 @@
                         </thead>
                         <tbody class="divide-y divide-outline-variant">
                             @forelse($languageTests as $test)
+                                @php
+                                    $status = $test->status ?? 'tersedia';
+                                    $statusLabel = match($status) { 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', default => 'Tersedia' };
+                                    $statusClass = match($status) { 'penuh' => 'bg-warning-container text-on-warning-container', 'ditutup' => 'bg-surface-container-high text-on-surface-variant', default => 'bg-success-container text-on-success-container' };
+                                    $start = $test->start_time ? \Carbon\Carbon::parse($test->start_time)->format('H:i') : '-';
+                                    $end = $test->end_time ? \Carbon\Carbon::parse($test->end_time)->format('H:i') : null;
+                                @endphp
                                 <tr class="transition hover:bg-surface-container-low/50">
-                                    <td class="px-5 py-4 text-sm font-semibold text-on-surface">{{ $test->name }}</td>
-                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->test_date->translatedFormat('d F Y') }}</td>
-                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ \Carbon\Carbon::parse($test->test_time)->format('H:i') }} WIB</td>
-                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->location }}</td>
-                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->quota }} peserta</td>
-                                    <td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-xs font-semibold text-on-success-container">Tersedia</span></td>
+                                    <td class="px-5 py-4 text-sm font-semibold text-on-surface">{{ $test->test_name }}</td>
+                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->test_date ? $test->test_date->translatedFormat('d F Y') : '-' }}</td>
+                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $start }}@if($end) - {{ $end }}@endif WIB</td>
+                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->location ?? '-' }}</td>
+                                    <td class="px-5 py-4 text-sm text-on-surface-variant">{{ $test->quota ?? 0 }} peserta</td>
+                                    <td class="px-5 py-4"><span class="inline-flex items-center rounded-full {{ $statusClass }} px-2.5 py-1 text-xs font-semibold">{{ $statusLabel }}</span></td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="px-5 py-10 text-center">
+                                    <td colspan="7" class="px-5 py-10 text-center">
                                         <p class="text-sm font-semibold text-on-surface">Belum ada jadwal tes yang tersedia.</p>
                                         <p class="mt-1 text-sm text-on-surface-variant">Silakan cek kembali nanti atau hubungi Unit Bahasa untuk informasi terbaru.</p>
                                     </td>
@@ -299,16 +290,23 @@
                 </div>
                 <div class="flex flex-col gap-3 p-4 md:hidden">
                     @forelse($languageTests as $test)
+                        @php
+                            $status = $test->status ?? 'tersedia';
+                            $statusLabel = match($status) { 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', default => 'Tersedia' };
+                            $statusClass = match($status) { 'penuh' => 'bg-warning-container text-on-warning-container', 'ditutup' => 'bg-surface-container-high text-on-surface-variant', default => 'bg-success-container text-on-success-container' };
+                            $start = $test->start_time ? \Carbon\Carbon::parse($test->start_time)->format('H:i') : '-';
+                            $end = $test->end_time ? \Carbon\Carbon::parse($test->end_time)->format('H:i') : null;
+                        @endphp
                         <article class="rounded-lg border border-outline-variant bg-surface-container-low/30 p-4">
                             <div class="flex items-start justify-between gap-3">
-                                <h3 class="text-sm font-bold text-on-surface">{{ $test->name }}</h3>
-                                <span class="inline-flex shrink-0 items-center rounded-full bg-success-container px-2.5 py-1 text-[11px] font-semibold text-on-success-container">Tersedia</span>
+                                <h3 class="text-sm font-bold text-on-surface">{{ $test->test_name }}</h3>
+                                <span class="inline-flex shrink-0 items-center rounded-full {{ $statusClass }} px-2.5 py-1 text-[11px] font-semibold">{{ $statusLabel }}</span>
                             </div>
                             <dl class="mt-3 space-y-1.5 text-sm text-on-surface-variant">
-                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Tanggal</dt><dd>{{ $test->test_date->translatedFormat('d F Y') }}</dd></div>
-                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Waktu</dt><dd>{{ \Carbon\Carbon::parse($test->test_time)->format('H:i') }} WIB</dd></div>
-                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Lokasi</dt><dd>{{ $test->location }}</dd></div>
-                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Kuota</dt><dd>{{ $test->quota }} peserta</dd></div>
+                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Tanggal</dt><dd>{{ $test->test_date ? $test->test_date->translatedFormat('d F Y') : '-' }}</dd></div>
+                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Waktu</dt><dd>{{ $start }}@if($end) - {{ $end }}@endif WIB</dd></div>
+                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Lokasi</dt><dd>{{ $test->location ?? '-' }}</dd></div>
+                                <div class="flex gap-2"><dt class="w-16 shrink-0 font-medium text-on-surface">Kuota</dt><dd>{{ $test->quota ?? 0 }} peserta</dd></div>
                             </dl>
                         </article>
                     @empty
@@ -319,57 +317,93 @@
         </div>
     </section>
 
-    {{-- TARIF --}}
+    {{-- TARIF (sumber: language_tests / modul utama) --}}
     <section id="tarif" class="border-b border-outline-variant bg-surface-container-low/40 reveal">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div class="max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Informasi Tarif</p>
-                <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Tarif tes bahasa</h2>
-                <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Daftar biaya tes yang berlaku. Untuk konfirmasi tarif terbaru, silakan hubungi Unit Bahasa.</p>
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Informasi Tarif</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Tarif Tes Bahasa</h2>
+                    <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Daftar tarif tes bahasa yang dikelola Unit Bahasa. Informasi ini mengikuti data jadwal dan tarif tes yang berlaku.</p>
+                </div>
+                <p class="text-sm font-medium text-on-surface-variant">{{ $testTariffs->count() }} tarif tes</p>
             </div>
             <div class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                @forelse($testFees as $fee)
-                    <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                        <div class="flex h-11 w-11 items-center justify-center rounded-md bg-secondary-container text-primary"><span class="material-symbols-outlined" aria-hidden="true">payments</span></div>
-                        <p class="mt-4 text-sm font-semibold text-on-surface">{{ $fee->name }}</p>
-                        <p class="mt-2 font-display text-2xl font-bold text-primary">Rp {{ number_format((float) $fee->fee, 0, ',', '.') }}</p>
-                        <p class="mt-3 text-sm leading-relaxed text-on-surface-variant">{{ $fee->description ?: 'Informasi biaya tes bahasa.' }}</p>
-                        <span class="mt-4 inline-flex items-center rounded-full bg-success-container px-2.5 py-1 text-[11px] font-semibold text-on-success-container">Aktif</span>
+                @forelse($testTariffs as $item)
+                    @php
+                        $waText = rawurlencode('Halo Unit Bahasa, saya ingin bertanya tentang tarif tes: ' . $item->test_name);
+                        $contactLink = $waLink ? $waLink . '?text=' . $waText : '#kontak';
+                        $status = $item->status ?? 'tersedia';
+                        $statusLabel = match($status) { 'penuh' => 'Penuh', 'ditutup' => 'Ditutup', default => 'Tersedia' };
+                        $statusClass = match($status) { 'penuh' => 'bg-warning-container text-on-warning-container', 'ditutup' => 'bg-surface-container-high text-on-surface-variant', default => 'bg-success-container text-on-success-container' };
+                    @endphp
+                    <article class="flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                        <div class="flex items-start gap-4 border-b border-outline-variant bg-surface-container-low/50 p-5">
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-secondary-container text-primary"><span class="material-symbols-outlined" aria-hidden="true">payments</span></div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold leading-snug text-on-surface">{{ $item->test_name }}</p>
+                                <p class="mt-1 text-xs text-on-surface-variant">{{ $item->test_date ? $item->test_date->translatedFormat('d F Y') : 'Jadwal menyesuaikan' }}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-1 flex-col p-5">
+                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-on-surface-variant">Biaya</p>
+                            <p class="mt-2 font-display text-2xl font-bold text-primary">Rp {{ number_format((float) $item->fee, 0, ',', '.') }}</p>
+                            <p class="mt-3 flex-1 text-sm leading-relaxed text-on-surface-variant">{{ \Illuminate\Support\Str::limit($item->description ?: 'Informasi biaya tes bahasa.', 100) }}</p>
+                            <div class="mt-5 flex items-center justify-between gap-3 border-t border-outline-variant pt-4">
+                                <span class="inline-flex items-center rounded-full {{ $statusClass }} px-2.5 py-1 text-[11px] font-semibold">{{ $statusLabel }}</span>
+                                <a href="{{ $contactLink }}" @if($waLink) target="_blank" rel="noopener" @endif class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Tanya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a>
+                            </div>
+                        </div>
                     </article>
                 @empty
                     <div class="col-span-full rounded-xl border border-dashed border-outline-variant bg-surface p-10 text-center">
-                        <p class="text-sm font-semibold text-on-surface">Belum ada data tarif tes.</p>
+                        <p class="text-sm font-semibold text-on-surface">Belum ada data tarif tes bahasa.</p>
                         <p class="mt-1 text-sm text-on-surface-variant">Informasi tarif akan diperbarui oleh admin.</p>
                     </div>
                 @endforelse
             </div>
-            <p class="mt-6 text-xs text-on-surface-variant">* Tarif dapat berubah sesuai kebijakan Unit Bahasa.</p>
+            <p class="mt-6 text-xs text-on-surface-variant">* Tarif mengikuti data jadwal tes bahasa Unit Bahasa. Untuk konfirmasi terbaru, silakan hubungi Unit Bahasa.</p>
         </div>
     </section>
-
     {{-- BERITA & PENGUMUMAN --}}
     <section id="berita" class="border-b border-outline-variant bg-surface reveal">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div class="max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Berita &amp; Pengumuman</p>
-                <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Informasi terbaru</h2>
-                <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Pengumuman dan berita terbaru seputar kegiatan Unit Bahasa.</p>
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Berita &amp; Pengumuman</p>
+                    <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">Informasi terbaru</h2>
+                    <p class="mt-4 text-base leading-relaxed text-on-surface-variant">Pengumuman dan berita terbaru seputar kegiatan Unit Bahasa.</p>
+                </div>
+                <a href="{{ route('news.index') }}" class="inline-flex w-fit items-center gap-2 rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-surface-container-low">
+                    <span>Lihat semua</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
             </div>
             <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                 @forelse($posts as $post)
                     <article class="flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                        @if($post->cover_image_path)
-                            <img src="{{ $post->cover_url }}" alt="{{ $post->title }}" class="h-44 w-full object-cover bg-surface-container-low" loading="lazy">
-                        @else
-                            <div class="flex h-44 items-center justify-center bg-surface-container-low text-primary"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">article</span></div>
-                        @endif
+                        <a href="{{ route('news.show', $post) }}" class="block">
+                            @if($post->cover_url)
+                                <img src="{{ $post->cover_url }}" alt="{{ $post->title }}" class="h-44 w-full object-cover bg-surface-container-low" loading="lazy">
+                            @else
+                                <div class="flex h-44 items-center justify-center bg-surface-container-low text-primary"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">article</span></div>
+                            @endif
+                        </a>
                         <div class="flex flex-1 flex-col p-5">
                             <div class="flex items-center gap-2 text-xs text-on-surface-variant">
-                                <span class="rounded-full bg-secondary-container px-2 py-0.5 font-semibold text-primary">{{ $post->type === 'announcement' ? 'Pengumuman' : 'Berita' }}</span>
+                                <span class="rounded-full bg-secondary-container px-2 py-0.5 font-semibold text-primary">{{ $post->type_label }}</span>
                                 <span>{{ optional($post->published_at)->translatedFormat('d M Y') }}</span>
                             </div>
-                            <h3 class="mt-3 font-display text-lg font-semibold text-on-surface">{{ $post->title }}</h3>
+                            <h3 class="mt-3 font-display text-lg font-semibold text-on-surface">
+                                <a href="{{ route('news.show', $post) }}" class="transition hover:text-primary">{{ $post->title }}</a>
+                            </h3>
                             <p class="mt-2 text-sm leading-relaxed text-on-surface-variant">{{ \Illuminate\Support\Str::limit(strip_tags($post->excerpt ?: $post->content), 100) }}</p>
+                            <div class="mt-4 border-t border-outline-variant pt-3">
+                                <a href="{{ route('news.show', $post) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition hover:gap-2">
+                                    <span>Baca selengkapnya</span>
+                                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                                </a>
+                            </div>
                         </div>
                     </article>
                 @empty
@@ -377,6 +411,7 @@
                         <span class="material-symbols-outlined text-[36px] text-primary/50" aria-hidden="true">campaign</span>
                         <p class="mt-3 text-sm font-semibold text-on-surface">Belum ada berita atau pengumuman.</p>
                         <p class="mt-1 text-sm text-on-surface-variant">Informasi terbaru akan ditampilkan di sini.</p>
+                        <a href="{{ route('news.index') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Buka halaman berita <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
                     </div>
                 @endforelse
             </div>
@@ -428,7 +463,7 @@
                     ['q' => 'Bagaimana cara mendaftar tes bahasa?', 'a' => 'Lihat jadwal tes yang tersedia pada halaman ini, lalu hubungi Unit Bahasa melalui WhatsApp atau email untuk konfirmasi pendaftaran dan informasi pembayaran.'],
                     ['q' => 'Apakah layanan terbuka untuk umum?', 'a' => 'Ya, layanan Unit Bahasa dapat diikuti oleh mahasiswa, dosen, staf, maupun masyarakat umum sesuai ketentuan masing-masing layanan.'],
                     ['q' => 'Apa saja yang perlu dibawa saat tes?', 'a' => 'Umumnya peserta membawa identitas diri, bukti pendaftaran/pembayaran (jika ada), dan alat tulis. Ketentuan dapat berbeda tergantung jenis tes.'],
-                    ['q' => 'Apakah biaya yang tertera bersifat final?', 'a' => 'Biaya pada katalog layanan ditampilkan sebagai contoh (demonstrasi) dan dapat berubah. Untuk tarif resmi terbaru, silakan konfirmasi ke Unit Bahasa.'],
+                    ['q' => 'Apakah biaya yang tertera bersifat final?', 'a' => 'Biaya dapat berubah sesuai kebijakan Unit Bahasa. Untuk informasi tarif terbaru, silakan konfirmasi ke Unit Bahasa melalui kontak yang tersedia.'],
                 ] as $i => $faq)
                     <div class="rounded-xl border border-outline-variant bg-surface-container-low/30">
                         <button type="button" @click="open = open === {{ $i + 1 }} ? null : {{ $i + 1 }}" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left" :aria-expanded="(open === {{ $i + 1 }}).toString()">

@@ -18,12 +18,26 @@
             <a href="{{ route('admin.posts.create') }}" class="inline-flex items-center justify-center gap-2 self-start rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary shadow-sm transition hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Tambah Konten</span></a>
         </div>
         <div class="border-b border-outline-variant px-5 py-4">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-semibold text-on-surface-variant">Filter:</span>
-                <a href="{{ route('admin.posts.index') }}" class="rounded-full px-3 py-1.5 text-xs font-semibold {{ empty($type) ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' }}">Semua</a>
-                <a href="{{ route('admin.posts.index', ['type' => 'berita']) }}" class="rounded-full px-3 py-1.5 text-xs font-semibold {{ ($type ?? '') === 'berita' ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' }}">Berita</a>
-                <a href="{{ route('admin.posts.index', ['type' => 'pengumuman']) }}" class="rounded-full px-3 py-1.5 text-xs font-semibold {{ ($type ?? '') === 'pengumuman' ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' }}">Pengumuman</a>
-            </div>
+            <form method="GET" action="{{ route('admin.posts.index') }}" class="flex flex-col gap-3 md:flex-row md:items-end">
+                <div class="flex-1">
+                    <label for="q" class="mb-1.5 block text-xs font-semibold text-on-surface-variant">Cari judul/ringkasan</label>
+                    <input id="q" type="text" name="q" value="{{ $search ?? '' }}" placeholder="Cari konten..." class="w-full rounded-md border border-outline-variant bg-surface px-3 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </div>
+                <div class="md:w-44">
+                    <label for="type" class="mb-1.5 block text-xs font-semibold text-on-surface-variant">Kategori</label>
+                    <select id="type" name="type" class="w-full rounded-md border border-outline-variant bg-surface px-3 py-2.5 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">Semua</option>
+                        <option value="berita" @selected(($type ?? '') === 'berita')>Berita</option>
+                        <option value="pengumuman" @selected(($type ?? '') === 'pengumuman')>Pengumuman</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-container">Filter</button>
+                    @if(($search ?? '') !== '' || ($type ?? '') !== '')
+                        <a href="{{ route('admin.posts.index') }}" class="inline-flex items-center justify-center rounded-md border border-outline-variant px-4 py-2.5 text-sm font-semibold text-on-surface hover:bg-surface-container-low">Reset</a>
+                    @endif
+                </div>
+            </form>
         </div>
         <div class="hidden overflow-x-auto md:block">
             <table class="w-full min-w-[820px] border-collapse text-left">
