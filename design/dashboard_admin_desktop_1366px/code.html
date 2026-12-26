@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Unit Bahasa Perguruan Tinggi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00183B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F2D59',
+        'on-primary-container': '#D7E2FF',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F0FE',
+        'on-secondary-container': '#1E3A8A',
+        'accent': '#0070F3',
+        'on-accent': '#FFFFFF',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1C30',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '72px',
+        'section-mobile': '44px',
+        'page-margin': '32px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SaaS Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-primary text-on-primary flex flex-col justify-between border-r border-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand -->
+        <div class="h-20 px-6 flex items-center gap-3 border-b border-primary-container">
+          <div class="w-9 h-9 rounded-md bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight">Unit Bahasa</span>
+            <span class="font-label text-label-sm text-on-primary-container">Admin Portal SaaS</span>
+          </div>
+        </div>
+
+        <!-- Grouped Navigation -->
+        <nav aria-label="Navigasi admin" class="p-4 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-on-primary-container/70">Utama</span>
+            <a href="#dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-secondary text-on-secondary font-label text-label-md shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-on-primary-container/70">Layanan &amp; Konten</span>
+            <a href="#kelola-jadwal" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+              <span>Jadwal Tes Bahasa</span>
+            </a>
+            <a href="#kelola-tarif" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              <span>Informasi Tarif</span>
+            </a>
+            <a href="#kelola-layanan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              <span>Layanan Tes</span>
+            </a>
+            <a href="#kelola-berita" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              <span>Berita &amp; Pengumuman</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-on-primary-container/70">Sistem</span>
+            <a href="#kelola-pengguna" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span>Manajemen Pengguna</span>
+            </a>
+            <a href="#pengaturan" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span>Pengaturan Website</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-primary-container">
+        <a href="#portal-publik" class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-primary-container text-on-primary-container hover:text-on-primary transition-colors duration-state-change font-label text-label-md">
+          <span>Lihat Portal Publik</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Admin Header -->
+      <header class="h-20 bg-surface border-b border-outline-variant px-8 flex items-center justify-between gap-6">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-sm text-primary">Dashboard Pengelola Unit Bahasa</h1>
+          <span class="font-body text-body-sm text-on-surface-variant">Ringkasan operasional, pengelolaan jadwal tes bahasa, berita, dan pengumuman</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#form-jadwal" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-secondary text-on-secondary font-label text-label-md shadow-sm transition-[transform,background-color] duration-state-change hover:bg-primary hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Tambah Jadwal</span>
+          </a>
+
+          <div class="flex items-center gap-2.5 pl-3 border-l border-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label text-label-md">DR</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Dr. Ratna Sari</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Kepala Unit</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Admin Content -->
+      <main class="flex-1 p-8 flex flex-col gap-8">
+
+        <!-- Visual Statistics Cards -->
+        <section aria-label="Ringkasan statistik" class="grid grid-cols-4 gap-6">
+          <article class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3 transition-[transform,box-shadow] duration-surface-enter hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Jadwal Tes Aktif</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-lg text-primary tabular-nums">14</span>
+              <span class="font-label text-label-sm text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full tabular-nums">+3 minggu ini</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="w-3/4 h-full bg-secondary rounded-full"></div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3 transition-[transform,box-shadow] duration-surface-enter hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Peserta Terdaftar</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-lg text-primary tabular-nums">486</span>
+              <span class="font-label text-label-sm text-secondary bg-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">84% kuota</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="w-4/5 h-full bg-accent rounded-full"></div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3 transition-[transform,box-shadow] duration-surface-enter hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Berita Terbit</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-lg text-primary tabular-nums">28</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Semester Ganjil</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="w-2/3 h-full bg-primary rounded-full"></div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col gap-3 transition-[transform,box-shadow] duration-surface-enter hover:-translate-y-0.5 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Pengumuman Aktif</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-lg text-primary tabular-nums">6</span>
+              <span class="font-label text-label-sm text-on-warning-container bg-warning-container px-2.5 py-0.5 rounded-full">2 prioritas</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="w-1/2 h-full bg-warning rounded-full"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- CRUD Jadwal Tes Bahasa (Full Toolbar: Search, Filter, Add, Edit, Delete) -->
+        <section id="kelola-jadwal" class="bg-surface border border-outline-variant rounded-lg shadow-sm flex flex-col">
+          <div class="p-6 border-b border-outline-variant flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-primary">Manajemen Jadwal Tes Bahasa (CRUD)</h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">Cari, filter, tambah, ubah, atau hapus jadwal sesi tes bahasa secara terpusat.</p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="relative w-56">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="crud-search" type="search" placeholder="Cari nama tes / lokasi..." aria-label="Cari jadwal tes" class="w-full pl-9 pr-3 py-2 rounded-md border border-outline-variant bg-background font-body text-body-sm text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+              </div>
+
+              <select id="crud-filter-category" aria-label="Filter kategori tes" class="rounded-md border border-outline-variant bg-surface font-body text-body-sm text-on-surface py-2 pl-3 pr-8 focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <option value="all">Semua Jenis Tes</option>
+                <option value="TOEFL">TOEFL ITP®</option>
+                <option value="EPT">EPT Akademik</option>
+                <option value="TOAFL">TOAFL</option>
+                <option value="UKBI">UKBI Adaptif</option>
+              </select>
+
+              <select id="crud-filter-status" aria-label="Filter status tes" class="rounded-md border border-outline-variant bg-surface font-body text-body-sm text-on-surface py-2 pl-3 pr-8 focus:border-secondary focus:ring-1 focus:ring-secondary">
+                <option value="all">Semua Status</option>
+                <option value="Tersedia">Tersedia</option>
+                <option value="Hampir Penuh">Hampir Penuh</option>
+                <option value="Ditutup">Ditutup</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface">Nama Tes</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface">Tanggal &amp; Waktu</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface">Lokasi</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface">Kuota</th>
+                  <th scope="col" class="px-6 py-3.5 font-label text-label-md text-on-surface">Status</th>
+                  <th scope="col" class="px-6 py-3.5 text-right font-label text-label-md text-on-surface">Aksi CRUD</th>
+                </tr>
+              </thead>
+              <tbody id="crud-table-body" class="divide-y divide-outline-variant">
+                <tr data-category="TOEFL" data-status="Tersedia" class="hover:bg-surface-container-low/70 transition-colors duration-state-change">
+                  <td class="px-6 py-4 font-title text-title-md text-on-surface">TOEFL ITP® Sesi 14</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">28 Des 2026 • 08.30 WIB</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant">Lab Bahasa Gedung B, Lt. 2</td>
+                  <td class="px-6 py-4 font-mono text-mono-sm text-on-surface tabular-nums">18 / 40</td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tersedia</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="#form-jadwal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-secondary hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </a>
+                      <button type="button" data-delete-row class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-category="EPT" data-status="Hampir Penuh" class="hover:bg-surface-container-low/70 transition-colors duration-state-change">
+                  <td class="px-6 py-4 font-title text-title-md text-on-surface">EPT Reguler Gelombang 22</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">30 Des 2026 • 13.00 WIB</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant">Lab CBT Unit Bahasa 1</td>
+                  <td class="px-6 py-4 font-mono text-mono-sm text-on-surface tabular-nums">37 / 40</td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Hampir Penuh</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="#form-jadwal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-secondary hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </a>
+                      <button type="button" data-delete-row class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-category="TOAFL" data-status="Tersedia" class="hover:bg-surface-container-low/70 transition-colors duration-state-change">
+                  <td class="px-6 py-4 font-title text-title-md text-on-surface">TOAFL Periode Januari</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">06 Jan 2027 • 09.00 WIB</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant">Ruang Ujian 204, Gedung Bahasa</td>
+                  <td class="px-6 py-4 font-mono text-mono-sm text-on-surface tabular-nums">12 / 35</td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tersedia</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="#form-jadwal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-secondary hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </a>
+                      <button type="button" data-delete-row class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-category="UKBI" data-status="Ditutup" class="hover:bg-surface-container-low/70 transition-colors duration-state-change">
+                  <td class="px-6 py-4 font-title text-title-md text-on-surface">UKBI Adaptif Sesi 08</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">24 Des 2026 • 08.00 WIB</td>
+                  <td class="px-6 py-4 font-body text-body-sm text-on-surface-variant">Lab CBT Unit Bahasa 2</td>
+                  <td class="px-6 py-4 font-mono text-mono-sm text-on-surface tabular-nums">30 / 30</td>
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Ditutup</span>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="#form-jadwal" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-secondary hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                        <span>Edit</span>
+                      </a>
+                      <button type="button" data-delete-row class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="px-6 py-4 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+            <span id="crud-count-label" class="tabular-nums">Menampilkan 4 dari 14 jadwal tes</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant font-label text-label-sm hover:bg-surface-container-low">Sebelumnya</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-secondary bg-secondary-container text-secondary font-label text-label-sm">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant font-label text-label-sm hover:bg-surface-container-low">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface text-on-surface-variant font-label text-label-sm hover:bg-surface-container-low">Berikutnya</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ringkasan Modul Konten (Tarif, Berita & Pengumuman, Layanan) -->
+        <section class="grid grid-cols-3 gap-6">
+          <article class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-md text-primary">Pengelolaan Tarif Tes</h3>
+                <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">payments</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">4 tarif layanan aktif sesuai SK Rektor 2026 (TOEFL ITP®, EPT, TOAFL, UKBI).</p>
+            </div>
+            <a href="#kelola-tarif" class="font-label text-label-md text-secondary hover:text-primary transition-colors duration-state-change">Kelola Tarif Resmi →</a>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-md text-primary">Berita &amp; Pengumuman</h3>
+                <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">campaign</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">28 berita terbit dan 6 pengumuman resmi aktif tampil di beranda portal.</p>
+            </div>
+            <a href="#kelola-berita" class="font-label text-label-md text-secondary hover:text-primary transition-colors duration-state-change">Kelola Publikasi →</a>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-md text-primary">Layanan &amp; Profil Unit</h3>
+                <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">school</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Perbarui deskripsi tes bahasa, visi misi, sambutan kepala unit, dan daftar fasilitas.</p>
+            </div>
+            <a href="#kelola-layanan" class="font-label text-label-md text-secondary hover:text-primary transition-colors duration-state-change">Sunting Informasi →</a>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('crud-search');
+      var catFilter = document.getElementById('crud-filter-category');
+      var statusFilter = document.getElementById('crud-filter-status');
+      var tbody = document.getElementById('crud-table-body');
+      var countLabel = document.getElementById('crud-count-label');
+
+      function applyFilters() {
+        if (!tbody) return;
+        var q = (searchInput && searchInput.value || '').toLowerCase();
+        var cat = catFilter ? catFilter.value : 'all';
+        var st = statusFilter ? statusFilter.value : 'all';
+        var rows = tbody.querySelectorAll('tr');
+        var visible = 0;
+        rows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var rCat = row.getAttribute('data-category');
+          var rSt = row.getAttribute('data-status');
+          var match = (!q || text.indexOf(q) !== -1) &&
+                      (cat === 'all' || rCat === cat) &&
+                      (st === 'all' || rSt === st);
+          row.hidden = !match;
+          if (match) visible++;
+        });
+        if (countLabel) countLabel.textContent = 'Menampilkan ' + visible + ' jadwal tes';
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (catFilter) catFilter.addEventListener('change', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+
+      document.querySelectorAll('[data-delete-row]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tr = btn.closest('tr');
+          if (tr) {
+            tr.remove();
+            applyFilters();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
