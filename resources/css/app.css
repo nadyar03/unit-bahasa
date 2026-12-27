@@ -83,7 +83,7 @@
 }
 
 /* Anchor offset for fixed floating navbar */
-[id="beranda"], [id="profil"], [id="layanan"], [id="jadwal"], [id="tarif"], [id="berita"], [id="galeri"], [id="faq"], [id="kontak"],
+[id="beranda"], [id="profil"], [id="layanan"], [id="jadwal"], [id="tarif"], [id="berita"], [id="fasilitas"], [id="galeri"], [id="faq"], [id="kontak"],
 [id^="tarif-test-"] {
     scroll-margin-top: 7.5rem;
 }

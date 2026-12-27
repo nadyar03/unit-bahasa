@@ -453,8 +453,45 @@
         </div>
     </section>
 
+    {{-- FASILITAS --}}
+    <section id="fasilitas" class="border-b border-outline-variant/70 bg-surface reveal">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div class="max-w-2xl">
+                <p class="section-kicker"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">apartment</span>Fasilitas</p>
+                <h2 class="section-title">Fasilitas pendukung pembelajaran</h2>
+                <p class="section-lead">Lingkungan dan sarana yang mendukung kegiatan belajar serta layanan bahasa di Unit Bahasa.</p>
+            </div>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @forelse($facilities as $facility)
+                    <article class="interactive-card group overflow-hidden rounded-2xl border border-outline-variant bg-surface shadow-sm">
+                        <div class="h-[168px] overflow-hidden bg-surface-container-low sm:h-[180px]">
+                            <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" decoding="async">
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start gap-3">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-container text-secondary">
+                                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-display text-lg font-bold text-on-surface">{{ $facility->name }}</h3>
+                                    <p class="mt-1.5 text-sm leading-relaxed text-on-surface-variant">{{ $facility->description ?: 'Fasilitas pendukung kegiatan Unit Bahasa.' }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="col-span-full rounded-2xl border border-dashed border-outline-variant bg-surface-container-low/40 p-10 text-center">
+                        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-container text-secondary"><span class="material-symbols-outlined">apartment</span></div>
+                        <p class="mt-4 text-sm font-semibold text-on-surface">Informasi fasilitas belum tersedia.</p>
+                        <p class="mt-1 text-sm text-on-surface-variant">Data fasilitas akan ditampilkan di sini setelah ditambahkan oleh admin.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
     {{-- GALERI --}}
-    <section id="galeri" class="border-b border-outline-variant/70 bg-surface reveal">
+    <section id="galeri" class="border-b border-outline-variant/70 bg-background reveal">
         <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-2xl">

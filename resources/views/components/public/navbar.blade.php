@@ -6,6 +6,7 @@
         ['label' => 'Jadwal', 'href' => route('home') . '#jadwal'],
         ['label' => 'Tarif', 'href' => route('home') . '#tarif'],
         ['label' => 'Berita', 'href' => route('home') . '#berita'],
+        ['label' => 'Fasilitas', 'href' => route('home') . '#fasilitas'],
         ['label' => 'Galeri', 'href' => route('home') . '#galeri'],
         ['label' => 'Kontak', 'href' => route('home') . '#kontak'],
     ];

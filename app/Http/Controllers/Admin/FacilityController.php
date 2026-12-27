@@ -34,7 +34,12 @@ class FacilityController extends Controller
         ]);
         if ($request->hasFile('image')) $validated['image_path'] = $request->file('image')->store('facilities', 'supabase');
         $validated['is_active'] = $request->boolean('is_active');
-        $validated['sort_order'] = $validated['sort_order'] ?? 0;
+        if ($request->filled('sort_order')) {
+            $validated['sort_order'] = (int) $request->input('sort_order');
+        } else {
+            $max = Schema::hasTable('facilities') ? (int) Facility::max('sort_order') : 0;
+            $validated['sort_order'] = $max + 1;
+        }
         unset($validated['image']);
         Facility::create($validated);
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil ditambahkan.');
@@ -58,7 +63,9 @@ class FacilityController extends Controller
         if ($request->hasFile('image')) {
             $old = $facility->image_path;
             $validated['image_path'] = $request->file('image')->store('facilities', 'supabase');
-            if ($old) Storage::disk('supabase')->delete($old);
+            if ($old) {
+                try { Storage::disk('supabase')->delete($old); } catch (\Throwable $e) {}
+            }
         }
         $validated['is_active'] = $request->boolean('is_active');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
@@ -70,7 +77,9 @@ class FacilityController extends Controller
     public function destroy(Facility $facility)
     {
         if (! Schema::hasTable('facilities')) return back()->with('error', 'Tabel fasilitas belum tersedia.');
-        if ($facility->image_path) Storage::disk('supabase')->delete($facility->image_path);
+        if ($facility->image_path) {
+            try { Storage::disk('supabase')->delete($facility->image_path); } catch (\Throwable $e) {}
+        }
         $facility->delete();
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dihapus.');
     }

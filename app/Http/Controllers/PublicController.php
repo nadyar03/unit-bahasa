@@ -35,7 +35,7 @@ class PublicController extends Controller
             : collect();
 
         $facilities = Schema::hasTable('facilities')
-            ? Facility::where('is_active', true)->orderBy('sort_order')->latest()->take(6)->get()
+            ? Facility::where('is_active', true)->orderBy('sort_order')->orderByDesc('created_at')->get()
             : collect();
 
         $setting = Schema::hasTable('site_settings') ? SiteSetting::query()->first() : null;

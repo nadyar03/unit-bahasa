@@ -48,6 +48,7 @@
             <h4 class="font-display text-base font-bold text-white">Informasi</h4>
             <ul class="mt-4 space-y-2.5 text-sm text-[#d6e8ef]">
                 <li><a href="{{ route('home') }}#berita" class="transition hover:text-white">Berita & Pengumuman</a></li>
+                <li><a href="{{ route('home') }}#fasilitas" class="transition hover:text-white">Fasilitas</a></li>
                 <li><a href="{{ route('home') }}#galeri" class="transition hover:text-white">Galeri</a></li>
                 <li><a href="{{ route('home') }}#faq" class="transition hover:text-white">FAQ</a></li>
                 <li><a href="{{ route('login') }}" class="transition hover:text-white">Masuk Admin</a></li>
