@@ -28,7 +28,14 @@ class Post extends Model
     public function getCoverUrlAttribute(): ?string
     {
         if (! $this->image_path) {
-            return null;
+            $defaults = [
+                'images/news/news-1.jpg',
+                'images/news/news-2.jpg',
+                'images/news/news-3.jpg',
+                'images/news/news-4.jpg',
+            ];
+            $index = abs(crc32((string) ($this->slug ?? $this->id ?? $this->title ?? 'post'))) % count($defaults);
+            return asset($defaults[$index]);
         }
 
         if (str_starts_with($this->image_path, 'images/') || str_starts_with($this->image_path, 'http')) {
@@ -38,7 +45,14 @@ class Post extends Model
         try {
             return Storage::disk('supabase')->url($this->image_path);
         } catch (\Throwable $e) {
-            return null;
+            $defaults = [
+                'images/news/news-1.jpg',
+                'images/news/news-2.jpg',
+                'images/news/news-3.jpg',
+                'images/news/news-4.jpg',
+            ];
+            $index = abs(crc32((string) ($this->slug ?? $this->id ?? $this->title ?? 'post'))) % count($defaults);
+            return asset($defaults[$index]);
         }
     }
 
@@ -49,8 +63,6 @@ class Post extends Model
 
     public function scopePublished($query)
     {
-        return $query->where('is_published', true)
-            ->whereNotNull('published_at')
-            ->where('published_at', '<=', now());
+        return $query->where('is_published', true);
     }
 }

@@ -55,8 +55,9 @@ class PostController extends Controller
 
         $validated['slug'] = $this->uniqueSlug($validated['title']);
         $validated['is_published'] = $request->boolean('is_published');
+        $publishedAtInput = $request->input('published_at');
         $validated['published_at'] = $validated['is_published']
-            ? ($validated['published_at'] ?? now())
+            ? (filled($publishedAtInput) ? $publishedAtInput : now())
             : null;
         $validated['author_id'] = $request->user()->id;
 
@@ -93,8 +94,9 @@ class PostController extends Controller
 
         $validated['slug'] = $this->uniqueSlug($validated['title'], $post->id);
         $validated['is_published'] = $request->boolean('is_published');
+        $publishedAtInput = $request->input('published_at');
         $validated['published_at'] = $validated['is_published']
-            ? ($validated['published_at'] ?? $post->published_at ?? now())
+            ? (filled($publishedAtInput) ? $publishedAtInput : ($post->published_at ?? now()))
             : null;
 
         if ($request->hasFile('image')) {

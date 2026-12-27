@@ -90,7 +90,7 @@ class PublicController extends Controller
 
     public function newsShow(Post $post)
     {
-        abort_unless($post->is_published && $post->published_at && $post->published_at <= now(), 404);
+        abort_unless($post->is_published, 404);
 
         $setting = Schema::hasTable('site_settings') ? SiteSetting::query()->first() : null;
         $relatedPosts = Schema::hasTable('posts')

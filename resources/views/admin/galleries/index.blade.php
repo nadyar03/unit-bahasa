@@ -15,11 +15,11 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 @forelse ($galleries as $gallery)
                     <article class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-low/30">
-                        <div class="flex h-44 items-center justify-center bg-surface-container text-on-surface-variant">
+                        <div class="h-44 overflow-hidden bg-surface-container text-on-surface-variant">
                             @if ($gallery->image_path)
-                                <span class="px-4 text-center text-xs break-all">{{ $gallery->image_path }}</span>
+                                <img src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}" class="h-full w-full object-cover" loading="lazy">
                             @else
-                                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">image</span>
+                                <div class="flex h-full items-center justify-center"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">image</span></div>
                             @endif
                         </div>
                         <div class="p-4">

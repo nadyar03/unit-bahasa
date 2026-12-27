@@ -36,6 +36,10 @@ class TestService extends Model
                 return asset(ltrim($this->image_path, '/'));
             }
 
+            if (str_starts_with($this->image_path, 'http')) {
+                return $this->image_path;
+            }
+
             try {
                 return Storage::disk('supabase')->url($this->image_path);
             } catch (\Throwable $e) {
@@ -46,7 +50,36 @@ class TestService extends Model
             }
         }
 
-        return asset('images/services/inggris.svg');
+        $name = strtolower(($this->slug ?? '') . ' ' . ($this->name ?? ''));
+        $map = [
+            'toeic' => 'images/services/toefl.jpg',
+            'toefl' => 'images/services/toefl.jpg',
+            'ielts' => 'images/services/toefl.jpg',
+            'terjemah' => 'images/services/terjemahan.jpg',
+            'translate' => 'images/services/terjemahan.jpg',
+            'penerjemahan' => 'images/services/terjemahan.jpg',
+            'konsultasi' => 'images/services/konsultasi.jpg',
+            'pelatihan' => 'images/services/pelatihan.jpg',
+            'workshop' => 'images/services/pelatihan.jpg',
+            'akademik' => 'images/services/pelatihan.jpg',
+            'profesional' => 'images/services/pelatihan.jpg',
+            'kursus' => 'images/services/kursus-inggris.jpg',
+            'kelas' => 'images/services/kursus-inggris.jpg',
+            'inggris' => 'images/services/kursus-inggris.jpg',
+            'asing' => 'images/services/bahasa-asing.jpg',
+            'arab' => 'images/services/bahasa-asing.jpg',
+            'jepang' => 'images/services/bahasa-asing.jpg',
+            'mandarin' => 'images/services/bahasa-asing.jpg',
+            'korea' => 'images/services/bahasa-asing.jpg',
+        ];
+
+        foreach ($map as $key => $path) {
+            if (str_contains($name, $key)) {
+                return asset($path);
+            }
+        }
+
+        return asset('images/services/general.jpg');
     }
 
     public function getFormattedPriceAttribute(): string
